@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saraku soap making course</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1eee2,#141a15);--top:#2f5d3a;--ink:light-dark(#13361f,#e8eee6);--brown:light-dark(#8a4b2a,#d9a27a);
+--muted:light-dark(#5f6b60,#a9b5aa);--card:light-dark(#faf8f1,#1c241d);--line:light-dark(#cfd6c8,#33402f);--acc:#2f5d3a;--star:#e0893b;--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--top);color:#fff;text-align:center;font:600 13px Poppins,sans-serif;letter-spacing:.04em;padding:12px 16px}
+nav{background:light-dark(#faf8f3,#182019);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:#fff;color:#8a4b2a;font:700 15px/0.95 Fraunces,serif;text-align:center;box-shadow:0 1px 3px #0001}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{color:var(--brown);text-decoration:none;font-weight:500;font-size:15px}
+header{padding:44px 0 36px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:center}
+.rating{font-size:13px;font-weight:500;color:var(--ink)}.rating span{color:var(--star);letter-spacing:2px;margin-right:6px}
+header h1{font-size:clamp(40px,7vw,64px);margin:18px 0 0}
+header p{color:var(--muted);font-size:17px;max-width:52ch;margin:18px 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:26px;font:600 12px Poppins,sans-serif;letter-spacing:.04em;color:var(--ink)}
+.who{margin-top:16px;font-size:13px;color:var(--muted)}
+.who b{color:var(--brown);font-weight:600}
+svg.art{width:100%;height:auto;max-height:300px}
+main{padding:12px 0 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+.card h2{font-size:28px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border-radius:2px;border:0;font:600 16px Poppins,sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#fff}
+.btn:hover{background:#244a2e}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+input,textarea,select{width:100%;font:16px Poppins,sans-serif;padding:10px 12px;border-radius:2px;border:1px solid var(--line);background:light-dark(#fff,#141a15);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+.res a{font-weight:600;text-decoration:none;color:var(--ink)}
+.res a:hover{text-decoration:underline}
+.tag{font-size:12px;color:var(--brown);font-weight:600;letter-spacing:.03em}
+.empty{color:var(--muted);font-size:15px;padding:8px 0}
+.gate{max-width:640px;margin:0 auto;text-align:center;padding:24px}
+.gate h2{font-size:36px;margin-bottom:10px}
+.hide{display:none!important}
+.msg{font-size:14px;margin-top:8px;min-height:1.4em}
+.msg.err{color:var(--bad)}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
+.stat div{font-size:13px;color:var(--muted)}.stat b{display:block;font:700 34px Fraunces,serif;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end;margin-bottom:18px}
+.prog{display:grid;gap:8px;min-width:240px}.ptxt{font-size:14px;color:var(--muted)}.ptxt b{color:var(--ink);font:700 22px Fraunces,serif}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.lgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lgrid li{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#141a15)}
+.lgrid li.done{background:light-dark(#e6efe3,#1d2c20);border-color:light-dark(#b8cdb5,#2f5d3a)}
+.lgrid li.next{outline:2px solid var(--star);outline-offset:-1px}
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font:700 16px Fraunces,serif}
+.lgrid li.done .num{background:var(--star)}
+.lt{flex:1;display:grid;gap:2px}.lt a{font-weight:600;text-decoration:none;color:var(--ink)}.lt a:hover{text-decoration:underline}.lt small{font-size:13px;color:var(--muted)}
+.tick{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--acc);font-size:20px;cursor:pointer}
+.lgrid li.done .tick{background:var(--acc);border-color:var(--acc);color:#fff}
+.mgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mgrid a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:4px;text-decoration:none;background:light-dark(#fff,#141a15);min-height:44px}
+.mgrid a:hover{border-color:var(--acc)}.mgrid b{font-weight:600}
+.owner-band{border-top:4px solid var(--brown)}
+@media(max-width:800px){header .wrap,.grid{grid-template-columns:minmax(0,1fr)}svg.art{max-height:200px}nav .links{gap:14px}}
+
+.player{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.screen{aspect-ratio:16/9;background:#0d1a10;border-radius:4px;overflow:hidden}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.now h2{font-size:34px}.now .row{margin-top:16px}
+.gateform{max-width:440px;margin:18px auto 0;display:grid;gap:12px;text-align:left}
+.lt button.open{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}.lt button.open:hover{text-decoration:underline}.lt button.open:focus-visible{outline:3px solid var(--star)}
+.lgrid li.playing{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:800px){.player{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar">SARAKU SOAP MAKING COURSE · LEARN AT HOME, AT YOUR OWN PACE</div>
+<nav><div class="wrap"><div class="logo" aria-label="Saraku">SARA<br>KU</div>
+<div class="links"><a href="#lessons">Lessons</a><a href="#materials">Materials</a><button class="btn ghost sm hide" id="signout" type="button">Sign out</button></div></div></nav>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="rating"><span>★★★★★</span><b>24</b>+ students learning · Saraku soap making course</div>
+      <h1>Make Your Own Natural Soap — Step by Step.</h1>
+      <p>Watch every lesson right here, tick it off when you finish, and keep the recipes and charts close by.</p>
+      <div class="trust"><span>✓ EASY RECIPES</span><span>✓ VIDEO LESSONS</span><span>✓ LEARN AT YOUR OWN PACE</span></div>
+      <div class="who" id="who"></div>
+    </div>
+    <svg class="art" viewBox="0 0 400 300" aria-hidden="true">
+      <circle cx="210" cy="150" r="130" style="fill:var(--card)"/>
+      <rect x="70" y="150" width="160" height="90" rx="14" fill="#6b4226"/>
+      <rect x="70" y="150" width="160" height="22" rx="10" fill="#8a5a36"/>
+      <g fill="#3b2414" opacity=".55"><circle cx="105" cy="200" r="4"/><circle cx="140" cy="215" r="3"/><circle cx="180" cy="195" r="4"/><circle cx="205" cy="220" r="3"/><circle cx="120" cy="225" r="3"/></g>
+      <text x="150" y="210" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="#f1eee2">SARAKU</text>
+      <rect x="190" y="110" width="150" height="80" rx="14" fill="#f3e9c8"/>
+      <rect x="190" y="110" width="150" height="20" rx="10" fill="#fff8e1"/>
+      <ellipse cx="300" cy="245" rx="34" ry="14" fill="#f5d547"/><path d="M270 245 q30 -40 60 0" fill="#f7e27a"/>
+      <circle cx="300" cy="245" r="3" fill="#c9a51f"/>
+      <g fill="none" stroke="#2f5d3a" stroke-width="3" opacity=".6"><circle cx="110" cy="100" r="18"/><circle cx="150" cy="70" r="10"/><circle cx="330" cy="80" r="12"/></g>
+      <path d="M345 170 c20 -30 40 -20 35 5 c-5 20 -30 20 -35 -5z" fill="#2f5d3a"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gate" class="gate">
+    <h2>Enter your email to start</h2>
+    <p class="sub">Use the email you gave when you bought the course.</p>
+    <form id="gateForm" class="gateform">
+      <label for="gEmail" style="margin:0">Your email</label>
+      <input id="gEmail" type="email" autocomplete="email" required placeholder="you@gmail.com">
+      <button class="btn" type="submit" style="font-size:18px;min-height:56px">Open my course</button>
+      <div class="msg" id="gMsg"></div>
+    </form>
+  </section>
+
+  <section id="course" class="hide">
+    <div class="card">
+      <div class="player">
+        <div class="screen"><iframe id="frame" title="Lesson video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+        <div class="now">
+          <p class="tag" id="nowTag">NOW PLAYING</p>
+          <h2 id="nowTitle">Lesson 0</h2>
+          <div class="prog" style="margin-top:16px"><div class="ptxt"><b id="pDone">0</b> of <span id="pAll">32</span> done</div><div class="bar"><i id="pBar"></i></div></div>
+          <div class="row">
+            <button class="btn" id="markBtn" type="button">Mark as done</button>
+            <button class="btn ghost" id="nextBtn" type="button">Next lesson →</button>
+          </div>
+          <p class="tag" style="margin-top:14px">Video not loading? <a id="driveLink" href="#" target="_blank" rel="noopener">Open it in Google Drive</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="lhead"><div><h2 id="lessons">Lessons</h2><p class="sub">Tap a lesson to play it. Tick it when you finish, and your progress is saved on this device.</p></div></div>
+      <ol class="lgrid" id="lessonList"></ol>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h2 id="materials">Materials</h2>
+      <p class="sub">Recipes, charts and checklists to use alongside the lessons. Each opens in Google Drive.</p>
+      <ul class="mgrid" id="matList"></ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Saraku · Handcrafted in Sri Lanka</div></footer>
+
+<script>
+{
+const LESSONS = [[0,"1uGyLaySw6WDu4z-CRNMDdSd8DxpyHr3g"],[1,"1SwheqKCwl74MvSZkBoqtBD-5vqKoYjH2"],[2,"1akJLAztjI0w6kNYQWQ2sV2ck21DwRyYj"],[3,"1GdU519dq350jGiQD7kPr692SQL2nXCMu"],[4,"13sBX30NgG-4ILJ8VsuzfmY9g4OTlZkwC"],[5,"1Ce9KpTv5K1Xs1D4ofbLkaV-WFq8HwuJZ"],[6,"1rYvjEUc18PJTYOdmGPwdI8U3Zz4Fr0yX"],[7,"1ORWIlFRIh8Colv0fDNBHQTbaZwardoL4"],[8,"1g4uTDbtYGTrmZP08LY_QR4eLPt0Qs9xI"],[9,"1ocFcvQRwgDkoheiFWMrp3dABDE5n1Gl4"],[10,"1TVBr0jrooP8yce8OEU5oKJsEJ5g2Sbrz"],[11,"12kfZGFYBmJ2NXPrgJ6NN3fxz_tAUh5qi"],[12,"1cJmYVjzABufTJAJh8nnc_p-sz7xJFfBQ"],[13,"1KFdV3q92I8XCKt1ZpInXzErVC75l78VV"],[14,"18tBPiEhkUzGTu3qJmjNP3Q7yVsLjjBDI"],[15,"1XL83ESh1IgS37hfw4Rsy9F4qEW9kpQv5"],[16,"1HTjymT5MTziGsuBw1Do0od-IYTBRV7CA"],[17,"1QVkGRe3neFovQISZz4BhsIpXRInmw3jH"],[18,"1jmYT5_1RRJOMXi9EJrAxjsL5JF1XP3Fm"],[19,"1Vv4ES86ZEjEn427icFCJIzQoHwW8q_VG"],[20,"1UXLuxgpJU1QNx7-E53z2NtNESTrgyCil"],[21,"1_1u1g2sj-5YR-GPdQ555_SVrE8ecWM_R"],[22,"1EnKSlIeQdjxnMxJXtqGJDVkilJ_hDxP-"],[23,"1iur3siTnxv7Qmxk_KNm5b_Y52AfUrDNs"],[24,"1AyTEkWhS2DGKPjGmbiuMgKf7kgXnZGc6"],[25,"1q2CmCcBoTyCnA-77_NfoiteUYImBFSVA"],[26,"17OZBuue6GJOmZWAohE2P_HlEhFWLdODy"],[27,"1hkQBQFFzV9n_gKsKuY3DbHv6_SfVkRQi"],[28,"1urwiZE3XsfFGcF3_TgUEkv0Yo6FE3Kc4"],[30,"1jYKGIbf5AIjhaczwznVrQFcMYNR-oYSz"],[31,"1Jt1V3EVf0ysz_nhJf-ZuzmU8gcznTBb9"],[32,"1h5iuwy8ALQ73iJx9KXr1HiR8grlHXRx3"]];
+const MATS = [["Coconut oil soap recipe checklist","PDF","1L8tNr9E7xaBVUflvjL7w9YlolkRFAUK7"],["Cold process soap recipe book","PDF","1RpJUx287PVDQW1tz5KEEvKJmRVZjpgUP"],["Simple recipe","Image","11t8pC1Lk2qbziDquzMeDqLIjHOTtoFHC"],["Complex recipe","Image","1ZtTLW-J4W9BhclQPgz4e4v05Zttbgkg9"],["Soap calculator walkthrough","PDF","1lcTz21kUIhDQl-3NBe0kD_rn7DZMfjg1"],["Soap equipment list","Spreadsheet","1_J8e5PsvLPZmSWcp32x5hC_qrZ6SueOF"],["Measurement conversion sheet","Spreadsheet","1D4uYjzoYVgzvul_B-VnfOJSURMPahmLT"],["Oil properties chart","Spreadsheet","11OfR4ng7gGvXwUk7NaerkeL-9Rp6v2O4"]];
+// SHA-256 of each approved student email (lowercase). Add a line per student.
+const ALLOWED = ['70ce72575ef76f8dbbda7373b9b17e7d6c611541895e10376bbf46f8e1fa214a'];
+const $ = id => document.getElementById(id);
+const dv = id => 'https://drive.google.com/file/d/' + id + '/view';
+const pv = id => 'https://drive.google.com/file/d/' + id + '/preview';
+const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+async function hash(e){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(e.trim().toLowerCase()));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+let done = new Set(store.get('saraku-done', [])), cur = store.get('saraku-cur', null);
+
+function nextUp(){ return LESSONS.find(([n]) => !done.has(n)) || LESSONS[0]; }
+function play(n){
+  const l = LESSONS.find(x => x[0] === n) || nextUp(); cur = l[0]; store.set('saraku-cur', cur);
+  $('frame').src = pv(l[1]); $('driveLink').href = dv(l[1]);
+  $('nowTitle').textContent = 'Lesson ' + l[0];
+  render();
+}
+function toggle(n){ done.has(n) ? done.delete(n) : done.add(n); store.set('saraku-done', [...done]); render(); }
+function render(){
+  const ol = $('lessonList'); ol.replaceChildren();
+  const nx = LESSONS.find(([n]) => !done.has(n));
+  for (const [n] of LESSONS){
+    const li = document.createElement('li');
+    if (done.has(n)) li.classList.add('done'); if (n === cur) li.classList.add('playing'); else if (nx && nx[0] === n) li.classList.add('next');
+    const num = document.createElement('span'); num.className = 'num'; num.textContent = n;
+    const t = document.createElement('div'); t.className = 'lt';
+    const a = document.createElement('button'); a.className = 'open'; a.type = 'button'; a.textContent = 'Lesson ' + n;
+    a.onclick = () => { play(n); document.querySelector('.player').scrollIntoView({ behavior: 'smooth' }); };
+    const sm = document.createElement('small'); sm.textContent = n === cur ? 'Playing' : done.has(n) ? 'Done' : (nx && nx[0] === n ? 'Up next' : 'Tap to play');
+    t.append(a, sm);
+    const b = document.createElement('button'); b.className = 'tick'; b.type = 'button'; b.textContent = '✓';
+    b.setAttribute('aria-label', (done.has(n) ? 'Mark not done: ' : 'Mark done: ') + 'Lesson ' + n); b.setAttribute('aria-pressed', done.has(n));
+    b.onclick = () => toggle(n);
+    li.append(num, t, b); ol.append(li);
+  }
+  $('pAll').textContent = LESSONS.length; $('pDone').textContent = done.size;
+  $('pBar').style.width = (100 * done.size / LESSONS.length) + '%';
+  $('markBtn').textContent = done.has(cur) ? 'Done ✓ (undo)' : 'Mark as done';
+  const i = LESSONS.findIndex(x => x[0] === cur);
+  $('nextBtn').disabled = i < 0 || i >= LESSONS.length - 1;
+  $('nextBtn').classList.toggle('hide', $('nextBtn').disabled);
+}
+$('markBtn').onclick = () => { toggle(cur); };
+$('nextBtn').onclick = () => { const i = LESSONS.findIndex(x => x[0] === cur); if (i < LESSONS.length - 1) play(LESSONS[i + 1][0]); };
+$('matList').replaceChildren(...MATS.map(([t, k, id]) => { const l = document.createElement('li'); const a = document.createElement('a'); a.href = dv(id); a.target = '_blank'; a.rel = 'noopener'; const b = document.createElement('b'); b.textContent = t; const s = document.createElement('span'); s.className = 'tag'; s.textContent = k; a.append(b, s); l.append(a); return l; }));
+
+function enter(email){
+  $('gate').classList.add('hide'); $('course').classList.remove('hide'); $('signout').classList.remove('hide');
+  $('who').replaceChildren('Signed in as ', Object.assign(document.createElement('b'), { textContent: email }));
+  play(cur ?? nextUp()[0]);
+}
+$('gateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('gEmail').value.trim().toLowerCase(), m = $('gMsg'); m.className = 'msg';
+  if (ALLOWED.includes(await hash(email))){ store.set('saraku-email', email); enter(email); }
+  else { m.textContent = 'That email isn\'t on the course list yet. Check the spelling, or message Saraku to get access.'; m.classList.add('err'); }
+});
+$('signout').onclick = () => { store.set('saraku-email', null); location.reload(); };
+(async () => { const e = store.get('saraku-email', null); if (e && ALLOWED.includes(await hash(e))) enter(e); })();
+}
+</script>
+</body>
+</html>
